@@ -1347,12 +1347,20 @@ func make(ref t: table<i64>) -> fn() -> i64 {
                   给其他执行流之前，必须确信不存在并发写入，或把访问收敛到单一执行流（见第 10 \
                   章）。需要彻底隔离时，显式复制一份再捕获。"],
         ["h2", "5.11  外部函数"],
-        ["p", "extern 声明外部实现的函数，用于调用操作系统或第三方库。声明给出名称与签名，不含函数体。"],
+        ["p", "extern 声明外部实现的函数，用于调用操作系统或第三方库。声明给出名称与签名，不含函数体。外部实现不在语言的安全保证之内，因此声明与调用都必须处于不安全上下文，并在文件头声明 ext 能力域。"],
         ["code", "tie", "
-extern func getenv(name: string) -> i64
+unsafe extern fn getenv(name: string) -> ptr<u8>
+unsafe extern fn QueryPerformanceCounter(p: ptr<u8>) -> i32
+
+#[repr(C)]
+struct FileTime {
+    var low: u32 = 0
+    var high: u32 = 0
+}
+unsafe extern fn GetProcessTimes(p: i64, c: ptr<u8>, e: ptr<u8>,
+    k: ptr<FileTime>, u: ptr<FileTime>) -> i32
 "],
-        ["p", "外部函数可能返回指针或写入调用方的缓冲区，因此调用点通常需要不安全上下文。对系统调用与 \
-               C 库的封装应当集中在少数模块内，其余代码使用封装后的安全接口。"],
+        ["p", "形参支持标量、string（UTF-8 与 char* 互转）、ptr<T> 与 #[repr(C)] 结构体的按引用传递；返回值支持标量与 ptr<T>。函数值（闭包或 fn 类型）不能作为 extern 形参。对系统调用与 C 库的封装应当集中在少数模块内，其余代码使用封装后的安全接口；封装模块在文件头声明所需的能力域（如 unsafe:mem / unsafe:ext）。"],
         ["h2", "5.12  等号体与表达式体"],
         ["p", "函数体有两种简洁形态：体是单个表达式时，可以省略花括号直接写在等号之后；或者写在花括号内\
                而不写返回语句。二者语义相同——都等价于把该表达式的值返回。"],
