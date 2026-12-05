@@ -1,5 +1,5 @@
 type tie<logic>
-//@expect E00000
+//@expect E01034
 // 2.20：fixed 只能出现在容量之后，不能单独给出（table<T, fixed> 非法）。
 
 func main() -> i64 {

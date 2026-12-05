@@ -1,0 +1,21 @@
+type tie<logic>
+//@expect ok
+// 第 8 章：Result 用 switch 分派 Ok / Err，两个分支都要给出结果。
+
+import "/std/result.tie"
+
+func half(n: i64) -> Result<i64, string> {
+    if n % 2 != 0 {
+        return Result.Err("奇数")
+    }
+    return Result.Ok(n / 2)
+}
+
+func main() -> i64 {
+    var r = half(8)
+    switch r {
+        case Ok(v): println("ok " + to_string(v))
+        case Err(e): println("err " + e)
+    }
+    return 0
+}

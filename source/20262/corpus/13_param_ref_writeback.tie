@@ -1,0 +1,15 @@
+type tie<logic>
+//@expect ok
+// 第 5 章：ref 形参的改动写回调用处；表必须以 ref 传入才可原地改。
+
+func bump(ref xs: table<i64>) {
+    xs[0] = xs[0] + 100
+}
+
+func main() -> i64 {
+    var xs: table<i64> = table_new_i64()
+    table_push(xs, 1)
+    bump(xs)
+    println(to_string(xs[0]))
+    return 0
+}

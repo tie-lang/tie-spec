@@ -1,0 +1,15 @@
+type tie<logic>
+//@expect ok
+// 6.1/6.2：结构按字段顺序构造（位置构造），字段用点号访问。
+
+struct Point {
+    var x: f64
+    var y: f64
+}
+
+func main() -> i64 {
+    var p = Point(1.0, 2.0)
+    p.x = 3.0
+    println(to_string(p.x + p.y))
+    return 0
+}

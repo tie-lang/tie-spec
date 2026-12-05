@@ -1,5 +1,5 @@
 type tie<logic>
-//@expect E00000
+//@expect E01033
 // 2.20：容量上限标记只能写 fixed；写成别的词即报错。
 
 func main() -> i64 {

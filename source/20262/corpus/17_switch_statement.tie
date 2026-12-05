@@ -1,0 +1,13 @@
+type tie<logic>
+//@expect ok
+// 第 4 章：语句位 switch 的分支用冒号；箭头只属于 switch 表达式的分支臂。
+
+func main() -> i64 {
+    var n = 2
+    switch n {
+        case 1: println("one")
+        case 2: println("two")
+        default: println("other")
+    }
+    return 0
+}

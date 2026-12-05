@@ -1,0 +1,11 @@
+type tie<logic>
+//@expect ok
+// 第 9 章：绝对导入 /std/* 以 TIE_LIB_ROOT 为根；库函数按命名空间调用。
+
+import "/std/string.tie"
+
+func main() -> i64 {
+    var s = str.trim("  tie  ")
+    println(s + "|" + to_string(str_len(s)))
+    return 0
+}
