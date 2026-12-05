@@ -1,0 +1,12 @@
+type tie<logic>
+//@expect ok
+// 1.13：上下文关键字只在特定位置被识别，其余位置是普通标识符。
+// fn / guard / defer 用作变量名合法。
+
+func main() -> i64 {
+    var fn = 41
+    var guard = 1
+    var defer = 0
+    println(to_string(fn + guard - defer))
+    return 0
+}

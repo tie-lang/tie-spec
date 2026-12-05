@@ -33,7 +33,8 @@ if arg_count() >= 1 && !is_empty(arg_at(0)) {
     tiec = arg_at(0)
 }
 if is_empty(tiec) {
-    var cand = "REDACTED_LOCAL_PATH\\tie-repo\\tiec\\compiler\\tiec.exe"
+    // tie 仓与本仓并列时的默认位置（引导编译器随 tie 仓分发）
+    var cand = root + "\\..\\tie\\_local_only\\bin\\tiec.exe"
     if file_exists(cand) { tiec = cand }
 }
 if is_empty(tiec) {

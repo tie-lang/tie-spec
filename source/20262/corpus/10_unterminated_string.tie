@@ -1,0 +1,8 @@
+type tie<logic>
+//@expect E00419
+// 1.9：字符串未闭合必须报错，不能无声吞掉后续内容。
+
+func main() -> i64 {
+    var s = "oops
+    return 0
+}

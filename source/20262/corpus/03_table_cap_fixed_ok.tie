@@ -1,0 +1,14 @@
+type tie<logic>
+//@expect ok
+// 2.20：table<T, N, fixed> 把 N 钉成硬上限，写满 N 项仍成功。
+
+func main() -> i64 {
+    var win: table<i64, 4, fixed> = []
+    var i: i64 = 0
+    while i < 4 {
+        table_push(win, i)
+        i = i + 1
+    }
+    println("filled=" + to_string(len(win)))
+    return 0
+}

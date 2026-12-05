@@ -1,0 +1,16 @@
+type tie<logic>
+//@expect run-fail
+// 2.20：硬上限下越界是可见失败，不是静默扩容。
+// 编译通过；第 5 次写入时报容量上限并以非零码退出。
+
+func main() -> i64 {
+    var win: table<i64, 4, fixed> = []
+    table_push(win, 0)
+    table_push(win, 1)
+    table_push(win, 2)
+    table_push(win, 3)
+    println("filled=" + to_string(len(win)))
+    table_push(win, 4)
+    println("survived")
+    return 0
+}

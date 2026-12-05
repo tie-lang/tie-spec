@@ -1,0 +1,10 @@
+type tie<logic>
+//@expect ok
+// 1.10：自动分号在行尾生效，连续两条声明不需要写分号。
+
+func main() -> i64 {
+    var a = 1
+    var b = 2
+    var c = a + b
+    return c - 3
+}

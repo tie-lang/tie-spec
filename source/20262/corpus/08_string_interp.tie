@@ -1,0 +1,12 @@
+type tie<logic>
+//@expect ok
+// 1.9：插值字符串 h"..." 显式开启花括号求值；普通字符串花括号是字面量。
+
+func main() -> i64 {
+    var n: i64 = 7
+    var plain = "共 {n} 项"
+    var interp = h"共 {n} 项"
+    println(plain)
+    println(interp)
+    return 0
+}

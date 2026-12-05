@@ -1,0 +1,14 @@
+type tie<logic>
+//@expect ok
+// 2.20：table<T, N> 的 N 只是容量提示，写超后按需扩容。
+
+func main() -> i64 {
+    var buf: table<i64, 2> = []
+    var i: i64 = 0
+    while i < 6 {
+        table_push(buf, i)
+        i = i + 1
+    }
+    println("len=" + to_string(len(buf)))
+    return 0
+}

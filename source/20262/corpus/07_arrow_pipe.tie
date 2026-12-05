@@ -1,0 +1,10 @@
+type tie<logic>
+//@expect ok
+// 3.11：数据流箭头把左侧值交给右侧函数。
+
+func main() -> i64 {
+    var xs: table<i64> = [3, 1, 2]
+    var ys = xs -> seq_sort()
+    println(to_string(ys[0]))
+    return 0
+}

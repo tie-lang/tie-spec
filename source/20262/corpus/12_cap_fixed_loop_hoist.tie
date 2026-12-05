@@ -1,0 +1,15 @@
+type tie<logic>
+//@expect run-fail
+// 2.20 与循环容量优化（单 push 循环）的交叉断言：
+// 硬上限是类型契约，优化只允许改变成本，不得让越界被静默吸收。
+
+func main() -> i64 {
+    var win: table<i64, 4, fixed> = []
+    var i: i64 = 0
+    while i < 6 {
+        table_push(win, i)
+        i = i + 1
+    }
+    println("survived len=" + to_string(len(win)))
+    return 0
+}

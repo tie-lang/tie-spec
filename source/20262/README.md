@@ -10,6 +10,7 @@
 | `tie-20262.tdoc` | 文档源：封面、目录、17 章正文、代码块、表格、提示段 |
 | `build.tie` | 构建入口：`load_file` 装载 → 门面渲染 PDF → 生成后结构自检 |
 | `make.tsh.tie` | 构建脚本（tshell）：编译 build.tie 并运行，报告退出码 |
+| `corpus/` | 一致性语料：每条一个完整可编译单元，文件头 `//@expect` 声明期望（见 §一致性核对） |
 | `speckit.tie` | 早先的 **docx** 版渲染工具（PDF 路线取代后仅作参考） |
 
 文档源由 tofflib 的 `src/doc/load.tie` 解析：块形状（`h1`…`h9`/`p`/`ul`/`tbl`/`tblw`/
@@ -64,10 +65,29 @@ tiec --no-cache source/20262/build.tie -o source/20262/build.exe
 ## 真实渲染验收
 
 ```sh
-# 仅用于验收，不参与构建；期望 77 页、约 10.4 万字形
+# 仅用于验收，不参与构建；期望 86 页、约 11.2 万字形（content 行的 N）
 python -c "import pymupdf; d=pymupdf.open('tie-20262.pdf'); print(d.page_count)"
 python -c "import pymupdf; d=pymupdf.open('tie-20262.pdf'); d[1].get_pixmap(dpi=110).save('p2.png')"
 ```
+
+## 一致性核对（规范 ↔ 编译器前端）
+
+规范不定义文法：语法本体是编译器前端（`lib/front` 的记号表、保留字表与解析形态），
+文档是参考手册。核对有两层，都由 **tie 仓**的门禁脚本执行（在 tie 仓根运行）：
+
+```sh
+<tsh> -f tools/spec-gate/gate.tsh.tie [tiec路径]
+```
+
+1. **指纹**：从 `lex_tokdefs.tie` 的记号表与 `lex_symtab.tie` 的保留字表重算 SHA-256，
+   与正文 §15.9 钉住的两行摘要比对。数据表变了而文档没跟上，门禁即失败并倾倒当前两表。
+   只钉数据表、不钉源文件：改注释不会误报，增删改记号/关键字必然报。
+2. **语料**：`corpus/*.tie` 每条是完整可编译单元，文件第二行声明期望——
+   `//@expect ok`（编译并运行成功）、`//@expect run-fail`（编译通过、运行非零退出）、
+   `//@expect E01234`（编译失败且诊断含该编号）。缺声明的文件按失败处理。
+
+指纹之外的语法主张（上下文关键字的识别位置、优先级、自动分号）由语料承担；未覆盖的
+主张不写成「已覆盖」，覆盖情况以门禁输出为准。
 
 ## 已知局限
 

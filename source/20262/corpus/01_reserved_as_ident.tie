@@ -1,0 +1,8 @@
+type tie<logic>
+//@expect E00485
+// 1.6：关键字是保留字，用作标识符即报错。
+
+func main() -> i64 {
+    var func = 1
+    return func
+}
