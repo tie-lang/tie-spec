@@ -1,0 +1,8 @@
+type tie<data>
+//@expect compile-ok
+// 第 17 章：数据角色文件只写数据，不产出可执行镜像。
+
+var cfg: table<string> = [
+    ["name", "demo"],
+    ["port", "8080"],
+]

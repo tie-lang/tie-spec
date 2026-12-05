@@ -1,0 +1,8 @@
+type tie<ui>
+//@expect compile-ok
+// 第 14 章：界面文件以 type tie<ui> 声明角色，元素块由 @ 标记。
+// 界面角色不产出可执行镜像，只断言「能过前端与检查」。
+
+@window "demo" {
+    @button "ok" on_click: close_win()
+}

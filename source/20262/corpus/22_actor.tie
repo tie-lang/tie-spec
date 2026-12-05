@@ -1,0 +1,18 @@
+type tie<logic>
+//@expect ok
+// 第 10 章：actor 用 run 建立，得到句柄；同步方法等结果返回。
+
+actor Counter {
+    var n: i64 = 0
+
+    pub func inc(step: i64) -> i64 {
+        n += step
+        return n
+    }
+}
+
+func main() {
+    var c = run Counter()
+    println(to_string(c.inc(2)))
+    println(to_string(c.inc(3)))
+}

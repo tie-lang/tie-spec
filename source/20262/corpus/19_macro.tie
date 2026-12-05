@@ -1,0 +1,11 @@
+type tie<logic>
+//@expect ok
+// 第 12 章：宏是普通 tie 代码；准引用构造 code 值，$ 在准引用内插值。
+
+macro twice(e: code) -> code {
+    return `($e + $e)
+}
+
+func main() {
+    println(to_string(twice(3)))
+}

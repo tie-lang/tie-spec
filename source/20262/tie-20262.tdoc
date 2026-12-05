@@ -402,15 +402,15 @@ func render_all<T: Drawable>(items: table<T>) {
                种情况之一」的数据，比用整数代号更安全——每个分支都被检查。"],
         ["code", "tie", "
 enum Shape {
-    Circle(r: f64)
-    Rect(w: f64, h: f64)
+    Circle(f64)
+    Rect(f64, f64)
 }
 
 func area(s: Shape) -> f64 {
     switch s {
-        case Shape.Circle(r):
+        case Circle(r):
             return 3.14159 * r * r
-        case Shape.Rect(w, h):
+        case Rect(w, h):
             return w * h
     }
 }
@@ -1051,9 +1051,9 @@ switch code {
                「几种情况之一」的数据处理写完整的主要手段。"],
         ["code", "tie", "
 switch shape {
-    case Shape.Circle(r):
+    case Circle(r):
         println(to_string(r))
-    case Shape.Rect(w, h):
+    case Rect(w, h):
         println(to_string(w * h))
 }
 "],
@@ -2806,7 +2806,7 @@ const K = 10                    // 常量
 func f(a: i64) -> i64 { }       // 函数
 pub func g() { }                // 公开函数
 struct S { var n: i64 = 0; }     // 结构
-enum E { A(x: i64) }            // 枚举
+enum E { A(i64) }            // 枚举
 namespace ns { }                // 命名空间
 port P { pub func m(self) }     // 接口
 impl P for S { }                // 实现
@@ -2973,7 +2973,7 @@ unsafe { }                                  // 不安全块
 [pub] [unsafe] [async] [inline] func f(a: i64) -> i64 { }
 func f(x: i64) -> i64 = x * 2               // 等号体
 struct S<T> extends B { var f: T = d; }
-enum E { A  B(x: i64) }
+enum E { A  B(i64) }
 namespace ns { }
 port P { pub func m(self) -> i64 }          // 名义接口
 interface I { pub func m(self) -> i64 }     // 结构接口

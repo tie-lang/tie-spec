@@ -1,0 +1,9 @@
+type tie<logic, unsafe:mem>
+//@expect ok
+// 第 11 章：不安全区以能力域标注开启（文件头 unsafe:mem），区域内才可做不安全操作。
+
+func main() {
+    unsafe {
+        println("in unsafe")
+    }
+}

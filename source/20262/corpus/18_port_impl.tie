@@ -1,0 +1,29 @@
+type tie<logic>
+//@expect ok
+// 第 7 章：port 列方法签名，impl 给出实现；方法带 pub，self 是接收者占位。
+
+port Drawable {
+    pub func draw(self, ctx: i64) -> string
+    pub func bounds(self) -> i64
+}
+
+struct Button {
+    var label: string = ""
+    var w: i64 = 0
+    var h: i64 = 0
+}
+
+impl Drawable for Button {
+    pub func draw(self, ctx: i64) -> string {
+        return "Button(" + self.label + ")"
+    }
+    pub func bounds(self) -> i64 {
+        return self.w * self.h
+    }
+}
+
+func main() {
+    var b = Button("ok", 3, 4)
+    println(b.draw(1))
+    println(to_string(b.bounds()))
+}

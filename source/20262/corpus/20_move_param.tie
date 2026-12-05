@@ -1,0 +1,16 @@
+type tie<logic>
+//@expect ok
+// 第 13 章：move 形参把所有权交进函数；调用后原值不再使用。
+
+struct Box {
+    var n: i64 = 0
+}
+
+func take(move b: Box) -> i64 {
+    return b.n
+}
+
+func main() {
+    var b = Box(7)
+    println(to_string(take(b)))
+}
