@@ -1,0 +1,30 @@
+type tie<logic>
+//@expect ok
+// op_index / op_index_set：下标约定的读与写（规范 §6.8）
+struct Grid {
+    var cells: table<i64> = []
+    var hits: i64 = 0
+}
+namespace Grid {
+    pub func op_index(self: Grid, i: i64) -> i64 {
+        return self.cells[i]
+    }
+    pub func op_index_set(self: Grid, i: i64, v: i64) {
+        self.cells[i] = v
+        self.hits = self.hits + 1
+    }
+}
+
+func main() {
+    var g = Grid([10, 20, 30], 0)
+    if g[2] != 30 {
+        println("read fail")
+    }
+    g[1] = 99
+    if g[1] != 99 {
+        println("write fail")
+    }
+    if g.hits != 1 {
+        println("setter not called")
+    }
+}

@@ -1,0 +1,17 @@
+type tie<logic>
+//@expect E00261
+// 只有 op_index，写下标被拒绝。注：当前诊断由解释器路径先行给出 E00261，
+// 编译器语义层另有更精确的 E01083（类型只声明了 op_index，没有 op_index_set）。
+struct OnlyRead {
+    var v: i64 = 0
+}
+namespace OnlyRead {
+    pub func op_index(self: OnlyRead, i: i64) -> i64 {
+        return self.v
+    }
+}
+
+func main() {
+    var r = OnlyRead(1)
+    r[0] = 5
+}

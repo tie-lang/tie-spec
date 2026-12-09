@@ -1,0 +1,19 @@
+type tie<logic>
+//@expect E01073
+// op_index_set 不支持复合赋值（E01073）
+struct Acc {
+    var c: table<i64> = []
+}
+namespace Acc {
+    pub func op_index(self: Acc, i: i64) -> i64 {
+        return self.c[i]
+    }
+    pub func op_index_set(self: Acc, i: i64, v: i64) {
+        self.c[i] = v
+    }
+}
+
+func main() {
+    var a = Acc([1])
+    a[0] += 5
+}
